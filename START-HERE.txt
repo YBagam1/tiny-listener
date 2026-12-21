@@ -1,0 +1,12 @@
+TINY LISTENER — MAC SETUP
+
+Read README.md for the full installation and usage instructions.
+
+Recommended: Apple Silicon, macOS 15 or newer, and Homebrew.
+From this folder, run: /bin/zsh "Setup and Start.command"
+
+The launcher installs missing tools and opens the local player. Keep Terminal open.
+The app and the processed/final/logs library are installed in Downloads.
+No recordings, transcripts, or personal clock calibration are included.
+
+The source is MIT licensed. Contributors can find the project layout and test commands in CONTRIBUTING.md.

@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const versions=require('./versions.js');
+const items=[{name:'R20251012-061355-short.wav'},{name:'R20251012-061355-long.wav'},{name:'older-speech.wav'},{name:'older-balanced-speech.wav'}];
+assert.deepEqual(versions.filter(items,false).map(x=>x.name),[items[0].name,items[2].name]);
+assert.deepEqual(versions.filter(items,true).map(x=>x.name),[items[1].name,items[3].name]);
+assert.equal(versions.id(items[0]),versions.id(items[1]));
+assert.equal(versions.id(items[2]),versions.id(items[3]));
+assert.equal(versions.label(items[0]),'Short');
+assert.equal(versions.label(items[1]),'Long');
+console.log('Passed: mutually exclusive Short/Long filters, paired recording identity and labels.');

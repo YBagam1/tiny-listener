@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Listening Room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E🧸%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#343d4b;--muted:#6d7480;--cream:#fffdf6;--mint:#dceee4;--blue:#dbe9f7;--yellow:#f8df94;--pink:#f4d7d1;--line:#d9ded5;--green:#44765f}*{box-sizing:border-box}body{margin:0;background:#f6f5ec;color:var(--ink);font-family:ui-rounded,'Avenir Next',Avenir,system-ui,sans-serif;font-size:15px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #597fbb;outline-offset:4px}button{touch-action:manipulation}header{background:var(--mint);position:relative;border-bottom:1px solid #cbdcd0}header:after{content:'';position:absolute;bottom:-9px;height:10px;left:0;right:0;background:radial-gradient(circle at 10px 0,var(--mint) 9px,transparent 10px) 0 0/20px 10px repeat-x}.topbar{max-width:1200px;padding:24px 42px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:-.5px}.brand-icon{display:grid;place-items:center;background:var(--cream);width:44px;height:44px;border:1.5px solid var(--ink);border-radius:16px;box-shadow:2px 3px 0 #b5caba;font-size:24px}.local{font-size:12px;font-weight:650;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#5b8b6b;display:inline-block}main{max-width:1200px;margin:0 auto;padding:48px 42px 25px}.intro{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:30px}.eyebrow{font-size:10px;letter-spacing:2.3px;font-weight:800;color:var(--green);text-transform:uppercase}h1{font-family:ui-rounded,'Avenir Next',system-ui,sans-serif;font-size:38px;letter-spacing:-1.8px;line-height:1.2;margin:10px 0}p{color:var(--muted);line-height:1.6;margin:0}.intro-doodle{width:126px;height:95px;flex:none}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;align-items:start}.card{background:var(--cream);border:1px solid var(--line);border-radius:24px;box-shadow:0 5px 0 #e7e8df}.library{padding:24px 18px 16px}.library-heading{display:flex;align-items:center;justify-content:space-between;margin:0 6px 18px}h2{font-size:18px;letter-spacing:-.5px;margin:0}.count{font-size:11px;background:var(--mint);padding:4px 9px;border-radius:8px;font-weight:750}.search{display:flex;gap:9px;align-items:center;margin:0 4px 14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:white}.search svg{width:16px;height:16px;flex:none}.search input{width:100%;background:transparent;border:0;outline:0;font-size:12px}.search:focus-within{outline:2px solid #597fbb}.recording-list{display:flex;flex-direction:column;gap:8px;max-height:475px;overflow:auto}.recording{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:15px;padding:13px 10px;display:flex;gap:11px;align-items:center}.recording:hover{background:#f1f3ec}.recording.selected{background:#eaf1f9;border-color:#bccfe5}.animal{font-size:23px;flex:none;display:grid;place-items:center;width:44px;height:46px;border-radius:13px;background:var(--yellow)}.recording:nth-child(2n) .animal{background:var(--pink)}.recording:nth-child(3n) .animal{background:var(--mint)}.recording:nth-child(4n) .animal{background:#e6dff0}.row-text{min-width:0;flex:1}.row-title{font-size:13px;font-weight:750;display:block;margin-bottom:4px}.row-name{font-size:10px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-bottom{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--muted)}.row-state{color:#50739d}.library-footer{margin:18px 6px 0;padding-top:15px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}.refresh{background:none;border:0;font-size:11px;display:flex;gap:4px;align-items:center;padding:6px}.refresh svg{height:13px;width:13px}.player{padding:27px 32px 25px;position:relative}.player-top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;background:#eef1e6;border-radius:8px;padding:6px 9px;font-weight:650}.now-playing{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);font-weight:750}.art{height:258px;display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 2px}.art svg{width:360px;height:258px;max-width:100%}.track-info{text-align:center}.track-info h2{font-size:23px;letter-spacing:-.7px;margin-bottom:8px}.filename{font-size:11px;overflow-wrap:anywhere}.progress{margin-top:27px}.progress input{display:block;width:100%;height:7px;margin:0;accent-color:#6b8e77;cursor:pointer}.times{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:10px}.controls{display:flex;align-items:center;justify-content:center;gap:17px;margin:18px 0 24px}.control{background:none;border:0;display:grid;place-items:center;width:35px;height:40px;border-radius:10px}.control:hover{background:#f0f1e8}.control svg{width:20px;height:20px}.skip{width:42px;font-size:11px;font-weight:700;position:relative}.skip svg{width:30px;height:30px}.skip span{position:absolute;top:14px;font-size:10px}.play{background:var(--yellow);border:1.5px solid var(--ink);border-radius:50%;width:62px;height:62px;box-shadow:0 4px 0 #d3be82;display:grid;place-items:center}.play:hover{background:#f4d479;transform:translateY(-1px)}.play svg{width:24px;height:24px}.extras{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:17px;gap:15px}.volume{display:flex;align-items:center;gap:8px}.volume svg{width:16px;height:16px;color:var(--muted)}.volume input{width:75px;height:4px;accent-color:#6b8e77}.speed{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.speed select{font-size:11px;background:#f1f3ed;border:1px solid var(--line);padding:6px 8px;border-radius:8px}.status{min-height:20px;text-align:center;font-size:11px;color:var(--muted);margin-top:17px}.status.error{color:#9a4941}.empty{padding:24px 10px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}.bottom-note{margin:23px 0 0;display:flex;justify-content:center;gap:7px;color:var(--muted);font-size:11px}.footer{padding:25px 0 0;text-align:center;font-size:10px;color:#858b88}.folder{font-family:ui-monospace,monospace;font-size:10px}.is-playing .music-note{animation:bob 2s ease-in-out infinite}.is-playing .music-note.second{animation-delay:.6s}@keyframes bob{50%{transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(min-width:1300px){main{padding-top:57px}.art{height:285px}.art svg{height:280px}}@media(max-width:850px){main{padding:36px 22px 20px}.topbar{padding:20px 22px}.layout{grid-template-columns:280px minmax(0,1fr);gap:18px}.player{padding:23px 22px}.art{height:220px}.art svg{height:220px}h1{font-size:33px}.controls{gap:8px}.extras{gap:7px}.volume input{width:55px}}@media(max-width:650px){.layout{grid-template-columns:1fr}.player{grid-row:1}.art{height:215px}.library{padding-bottom:18px}.recording-list{max-height:300px}.intro-doodle{display:none}.intro{margin-bottom:24px}h1{font-size:32px}.local{font-size:10px}.brand{font-size:14px}.brand-icon{height:38px;width:38px;font-size:22px}.topbar{padding:16px 20px}.footer{padding-bottom:20px}.controls{gap:16px}}
+.seek-track{position:relative}.cut-markers{position:absolute;left:7px;right:7px;top:9px;height:5px;pointer-events:none}.cut-marker{position:absolute;height:4px;min-width:2px;border-left:2px solid #9a7964;background:#c9b39a;opacity:.7;pointer-events:auto}.cut-options{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:10px}.cut-toggle{display:flex;align-items:center;gap:4px;white-space:nowrap}.progress .cut-toggle input{width:12px;height:12px;display:inline;margin:0}.cut-comparison{font-variant-numeric:tabular-nums;text-align:right}
+.recording-day{border-bottom:1px solid var(--line);padding-bottom:5px}.recording-day summary{cursor:pointer;padding:10px 8px;font-size:12px;font-weight:750;border-radius:8px}.recording-day summary:hover{background:#f1f3ec}.recording-day summary:focus-visible{outline:3px solid #597fbb;outline-offset:-3px}.day-count{float:right;font-size:10px;font-weight:500;color:var(--muted)}
+.import-tools{margin:16px 5px 0}.import-button{width:100%;background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;font-weight:650}.import-button[aria-busy="true"]:before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-2px;border:2px solid var(--green);border-right-color:transparent;border-radius:50%;animation:import-spin 1s linear infinite}.import-status{font-size:11px;margin-top:8px;overflow-wrap:anywhere}@keyframes import-spin{to{transform:rotate(360deg)}}
+.version-filter{display:flex;justify-content:space-between;align-items:center;margin:0 6px 13px;font-size:11px;color:var(--muted)}.version-filter label{display:flex;align-items:center;gap:6px;cursor:pointer}.version-filter input{accent-color:var(--green);width:13px;height:13px;margin:0}.version-filter span{font-weight:750;color:var(--green)}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a8 8 0 10.5 7M19 3v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8q5 4 0 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6l10 6-10 6z" fill="currentColor"/><path d="M18 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-back10" viewBox="0 0 32 32"><path d="M8 9a11 11 0 112 17M8 3v7h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header><div class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">🧸</span>Little Listening Room</div><span class="local"><span class="dot"></span>Just on your Mac</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">A little space for your recordings</div><h1>Tiny moments. Big ears.</h1><p>Settle in, press play, and pick up where you left off.</p></div>
+<svg class="intro-doodle" viewBox="0 0 130 100" fill="none" aria-hidden="true"><path d="M63 12l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#f8df94" stroke="#65705f" stroke-width="1.3"/><path d="M22 65c-18 1-19 24 1 24h65c23 0 24-29 4-32-3-24-41-26-48-5-13-7-25 1-22 13z" fill="#fffdf6" stroke="#9baea2" stroke-width="1.3"/><path d="M43 70v3m23-3v3m-17 5q6 5 11 0" stroke="#6c786e" stroke-width="1.7" stroke-linecap="round"/><path d="M106 15v10m-5-5h10M14 35v8m-4-4h8" stroke="#a7baa9" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="layout">
+<aside class="card library" aria-label="Recording library"><div class="library-heading"><h2>Your recordings</h2><span id="count" class="count">0</span></div><p id="time-basis" style="font-size:10px;margin:0 6px 14px;color:var(--muted)">Recorder time · newest day first</p><div class="version-filter"><label><input type="checkbox" id="long-versions" role="switch">Long versions</label><span id="version-indicator">Short</span></div><label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Find a recording…" aria-label="Search recordings"></label><div id="list" class="recording-list"><div class="empty">Checking your recording folder…</div></div><div class="import-tools"><button class="import-button" id="import-recordings" aria-busy="false" disabled>Find &amp; load new recordings</button><p class="import-status" id="import-status" role="status" aria-live="polite"></p></div>
+<div class="library-footer"><span id="total">Checking…</span><button id="refresh" class="refresh"><svg><use href="#i-refresh"/></svg>Refresh</button></div></aside>
+<section class="card player" id="player" aria-label="Audio player"><div class="player-top"><span class="now-playing">On the little turntable</span><span class="tag">Speech focused</span></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 380 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="193" cy="239" rx="105" ry="9" fill="#ecebdf"/><circle cx="192" cy="133" r="105" fill="#e5eef6"/><path d="M78 160c-35 0-34-26-16-30-5-19 27-29 35-10 23-4 29 33 7 33" fill="#fffdf6" stroke="#b4c6d2" stroke-width="1.4"/><path d="M285 68c25 3 29-18 13-22 0-16-23-20-29-5-18-3-25 22-8 27z" fill="#fffdf6" stroke="#b4c6d2" stroke-width="1.4"/>
+<path d="M108 55l4 9 10 1-8 6 2 10-8-5-9 5 3-10-8-6 10-1z" fill="#f8df94" stroke="#71816e" stroke-width="1.3"/><path d="M292 174l3 7 8 1-6 5 1 8-6-4-7 4 2-8-6-5 8-1z" fill="#f8df94" stroke="#71816e" stroke-width="1.3"/>
+<g class="music-note" stroke="#718a76" stroke-width="2.4" stroke-linecap="round"><path d="M76 89V72l12-3v14"/><ellipse cx="72" cy="91" rx="4" ry="3" fill="#a7c9ae"/><ellipse cx="84" cy="85" rx="4" ry="3" fill="#a7c9ae"/></g><g class="music-note second" stroke="#b2827a" stroke-width="2.4" stroke-linecap="round"><path d="M310 131v-17l7 3"/><ellipse cx="306" cy="133" rx="4" ry="3" fill="#e9c3b7"/></g>
+<path d="M143 169c-11 17-18 40-9 53 8 11 29 4 37-9h47c10 15 30 19 38 7 8-13-4-40-18-53" fill="#cda77e" stroke="#6a584d" stroke-width="2"/>
+<ellipse cx="192" cy="183" rx="54" ry="48" fill="#dcb995" stroke="#6a584d" stroke-width="2"/><ellipse cx="192" cy="187" rx="30" ry="31" fill="#f2ddbb"/>
+<circle cx="143" cy="76" r="24" fill="#dcb995" stroke="#6a584d" stroke-width="2"/><circle cx="143" cy="76" r="13" fill="#c59c78"/><circle cx="241" cy="76" r="24" fill="#dcb995" stroke="#6a584d" stroke-width="2"/><circle cx="241" cy="76" r="13" fill="#c59c78"/>
+<ellipse cx="192" cy="115" rx="67" ry="58" fill="#dcb995" stroke="#6a584d" stroke-width="2"/><ellipse cx="192" cy="135" rx="26" ry="22" fill="#f3dfc0"/>
+<path d="M167 114v6m50-6v6" stroke="#4b4945" stroke-width="4" stroke-linecap="round"/><path d="M185 129q7-6 14 0l-7 6z" fill="#665348"/><path d="M192 134v7m-7-1q7 9 14 0" stroke="#665348" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="154" cy="134" rx="10" ry="5" fill="#e0a394"/><ellipse cx="230" cy="134" rx="10" ry="5" fill="#e0a394"/>
+<path d="M132 114V99c0-68 120-68 120 0v15" stroke="#526e70" stroke-width="11" stroke-linecap="round"/><path d="M132 96c6-56 112-56 120 0" stroke="#b8d3c7" stroke-width="5" stroke-linecap="round"/><rect x="119" y="103" width="23" height="38" rx="10" fill="#8db5a5" stroke="#526e70" stroke-width="2"/><rect x="243" y="103" width="23" height="38" rx="10" fill="#8db5a5" stroke="#526e70" stroke-width="2"/>
+<path d="M164 174q28 13 56 0" stroke="#718d7c" stroke-width="12" stroke-linecap="round"/><path d="M201 180l5 20 12-6-9-18" fill="#9cbdab" stroke="#526e70" stroke-width="1.4"/>
+<path d="M135 197q6 12 20 8m76 0q15 3 20-8" stroke="#6a584d" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+<div class="track-info"><h2 id="track-title">A moment to listen</h2><p id="filename" class="filename">Choose a recording from your library</p></div>
+<div style="margin-top:20px;text-align:center"><button id="original" disabled style="border:1px solid #8fae9b;border-radius:12px;background:var(--mint);padding:9px 15px;font-size:12px;font-weight:700">Hear original here</button> <button id="context" disabled style="border:1px solid #b6c9dc;border-radius:12px;background:var(--blue);padding:9px 12px;font-size:12px;font-weight:700;margin-top:6px" title="Hear 10 seconds before and after this moment, then return here">Hear context · ±10s</button><p id="original-position" style="font-size:11px;margin-top:8px;min-height:18px">Checking the original recording…</p></div>
+<div class="progress"><div class="seek-track"><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through recording" disabled><div id="cut-markers" class="cut-markers" role="list" aria-label="Removed audio sections" hidden></div></div><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="cut-options"><label class="cut-toggle"><input id="show-cuts" type="checkbox">Show cuts</label><span id="cut-comparison" class="cut-comparison" hidden></span></div></div>
+<div class="controls"><button class="control" id="previous" aria-label="Previous recording" disabled><svg style="transform:rotate(180deg)"><use href="#i-next"/></svg></button><button class="control skip" id="back" aria-label="Back 10 seconds" disabled><svg><use href="#i-back10"/></svg><span>10</span></button><button class="play" id="play" aria-label="Play" disabled><svg><use id="play-icon" href="#i-play"/></svg></button><button class="control skip" id="forward" aria-label="Forward 10 seconds" disabled><svg style="transform:scaleX(-1)"><use href="#i-back10"/></svg><span>10</span></button><button class="control" id="next" aria-label="Next recording" disabled><svg><use href="#i-next"/></svg></button></div>
+<div class="extras"><label class="volume"><svg><use href="#i-volume"/></svg><input id="volume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume"></label><label class="speed">Playback speed<select id="speed" aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1× · Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><p class="status" id="status" role="status">Your place is saved as you listen.</p><audio id="audio" preload="metadata"></audio></section>
+</div>
+<div class="bottom-note"><span aria-hidden="true">✧</span> A little less searching. A little more listening.</div><div class="footer"><span class="folder" id="folder">Downloads/final</span> <span aria-hidden="true"> · </span> Checks every 15 seconds <span aria-hidden="true">·</span> <span id="clock-note">Times use the recorder’s clock</span></div>
+</main>
+<script src="/timeline.js"></script>
+<script src="/cuts.js"></script>
+<script src="/groups.js"></script>
+<script src="/versions.js"></script>
+<script>
+const $=id=>document.getElementById(id), audio=$('audio');
+let allRecordings=[], recordings=[], current=null, pendingPosition=0, pendingPlay=false, lastSaved=0, loading=false, mode='short', mediaReady=false;
+let clockCorrection=null, contextPreview=null, mediaLoad=0;
+const dayFolds=new RecordingGroups.Folds();
+const visibleDays=new Map();
+let librarySearching=false;
+const animals=['🧸','🐰','🐥','🐘'];
+function recordingTime(name){
+ const match=/^R(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})(?:-|\.|$)/i.exec(name);
+ if(!match)return null;
+ const [,year,month,day,hour,minute,second]=match.map(Number);
+ // The recorder clock is naive; apply a wall-clock offset without browser timezone conversion.
+ const date=new Date(Date.UTC(year,month-1,day,hour,minute,second));
+ if(date.getUTCFullYear()!==year||date.getUTCMonth()!==month-1||date.getUTCDate()!==day||date.getUTCHours()!==hour||date.getUTCMinutes()!==minute||date.getUTCSeconds()!==second)return null;
+ const corrected=new Date(date.getTime()+(clockCorrection?.offset_seconds||0)*1000);
+ const options={day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'UTC'};
+ if(!clockCorrection)options.second='2-digit';
+ const label=(clockCorrection?'≈ ':'')+new Intl.DateTimeFormat('en-GB',options).format(corrected).replace(',',' ·');
+ return {order:corrected.getTime(),label};
+}
+function recordingTitle(item){return (recordingTime(item.name)?.label||'Recording time unknown')+' · '+RecordingVersions.label(item)}
+function playerTitle(){return (recordingTime(current.name)?.label||'Recording time unknown')+' · '+(mode==='original'?'Original':RecordingVersions.label(current))}
+function chronological(a,b){return (recordingTime(a.name)?.order??Infinity)-(recordingTime(b.name)?.order??Infinity)||a.name.localeCompare(b.name)}
+
+const format=s=>{s=Math.max(0,Math.floor(Number(s)||0));return (s>=3600?Math.floor(s/3600)+':':'')+String(Math.floor(s/60)%60).padStart(s>=3600?2:1,'0')+':'+String(s%60).padStart(2,'0')};
+const storage={get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,String(value))}catch{}}};
+function renderCuts(){
+ const enabled=$('show-cuts').checked, original=current?.original, layer=$('cut-markers');
+ layer.replaceChildren();layer.hidden=!enabled||!original;
+ $('cut-comparison').hidden=!enabled||!original;
+ if(!enabled||!original)return;
+ $('cut-comparison').textContent='Original '+format(original.duration)+' → '+RecordingVersions.label(current)+' '+format(current.duration);
+ const duration=mediaReady?audio.duration:(mode==='original'?original.duration:current.duration);
+ for(const cut of Cuts.markers(original.segments,mode,duration,original.duration)){
+  const marker=document.createElement('span');marker.className='cut-marker';marker.style.left=cut.startPercent+'%';marker.style.width=(cut.endPercent-cut.startPercent)+'%';
+  const detail='Removed '+(cut.removed<1?cut.removed.toFixed(2)+' s':format(cut.removed))+' · original '+format(cut.originalStart)+'–'+format(cut.originalEnd);
+  marker.title=detail;marker.setAttribute('role','listitem');marker.setAttribute('aria-label',detail);layer.append(marker);
+ }
+}
+$('show-cuts').checked=storage.get('little-room:show-cuts')==='true';
+$('show-cuts').onchange=()=>{storage.set('little-room:show-cuts',$('show-cuts').checked);renderCuts()};
+function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
+function positionKey(item){return 'little-room:position:'+item.key}
+function save(){if(current&&!contextPreview&&mediaReady&&audio.readyState>=1)storage.set(positionKey(current),mode==='original'?Timeline.toShort(current.original.segments,audio.currentTime):audio.currentTime)}
+function originalPosition(){
+ if(!current?.original){$('original-position').textContent='Original recording or time map unavailable.';return}
+ const seconds=mode==='original'?audio.currentTime:Timeline.toOriginal(current.original.segments,audio.currentTime);
+ const start=recordingTime(current.name);
+ const clock=start?new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',...(clockCorrection?{}:{second:'2-digit'}),hour12:false,timeZone:'UTC'}).format(new Date(start.order+seconds*1000)):null;
+ $('original-position').textContent='Original position '+format(seconds)+(clock?(clockCorrection?' · estimated clock ':' · recorder clock ')+clock:'');
+}
+function loadVersion(position,play){
+ mediaReady=false;audio.pause();pendingPosition=position;pendingPlay=play;
+ const original=mode==='original', load=++mediaLoad, key=current.key;
+ $('original').textContent=original?'Back to '+RecordingVersions.label(current):'Hear Original here';
+ $('track-title').textContent=playerTitle();
+ document.querySelector('.tag').textContent=original?'Original':RecordingVersions.label(current);
+ $('filename').textContent=original?current.original.name:current.name;
+ for(const id of ['play','seek','back','forward','original','context'])$(id).disabled=true;
+ $('elapsed').textContent=format(position);$('duration').textContent=format(original?current.original.duration:current.duration);
+ renderCuts();
+ audio.src=(original?'/original/':'/audio/')+encodeURIComponent(current.name);
+ audio.onloadedmetadata=()=>{
+  if(load!==mediaLoad||current?.key!==key||audio.readyState<1||audio.currentSrc!==audio.src)return;
+  audio.currentTime=Math.min(pendingPosition,audio.duration||0);pendingPosition=0;mediaReady=true;audio.playbackRate=Number($('speed').value);$('seek').max=audio.duration;$('duration').textContent=format(audio.duration);
+  for(const id of ['play','seek','back','forward'])$(id).disabled=false;
+  $('original').disabled=!current.original;$('context').disabled=mode!=='short'||!current.original;originalPosition();renderCuts();
+  if(pendingPlay){pendingPlay=false;audio.play().catch(()=>{if(load===mediaLoad)message('Press play to start this recording.')})}
+ };
+ audio.load();
+}
+function cancelContext(){contextPreview=null}
+function hearContext(){
+ if(!current?.original||!mediaReady||mode!=='short')return;
+ const window=Timeline.contextWindow(current.original.segments,audio.currentTime,current.original.duration);
+ save();contextPreview={key:current.key,anchor:audio.currentTime,playing:!audio.paused&&!audio.ended,end:window.end};
+ mode='original';loadVersion(window.start,true);message('Playing the original context. Returning to your version after this excerpt.');
+}
+function finishContext(){
+ const preview=contextPreview;
+ if(!preview||preview.key!==current?.key||mode!=='original')return false;
+ cancelContext();mode='short';loadVersion(preview.anchor,preview.playing);
+ message('Back at the same moment in '+RecordingVersions.label(current)+' audio.');return true;
+}
+function switchVersion(){
+ cancelContext();
+ if(!current?.original||!mediaReady)return;
+ const position=mode==='short'?Timeline.toOriginal(current.original.segments,audio.currentTime):Timeline.toShort(current.original.segments,audio.currentTime);
+ save();mode=mode==='short'?'original':'short';loadVersion(position,true);
+ message(mode==='original'?'Playing the matching moment in the uncut original.':'Back in '+RecordingVersions.label(current)+' audio. Removed sections are skipped.');
+}
+function index(){return recordings.findIndex(item=>item.key===current?.key)}
+function navigation(){const i=index();$('previous').disabled=i<=0;$('next').disabled=i<0||i>=recordings.length-1}
+function render(){
+ const query=$('search').value.trim().toLowerCase(), groups=RecordingGroups.byDay(recordings,recordingTime);
+ if(!librarySearching)for(const [key,details] of visibleDays){if(details.open!==dayFolds.isOpen(key))dayFolds.setOpen(key,details.open)}
+ visibleDays.clear();librarySearching=!!query;
+ dayFolds.sync(groups);
+ let matchCount=0;
+ $('list').replaceChildren();$('count').textContent=recordings.length;
+ $('total').textContent=recordings.length?format(recordings.reduce((sum,item)=>sum+item.duration,0))+' total listening':'No recordings yet';
+ for(const group of groups){
+ const matches=group.recordings.filter(item=>(item.name+' '+recordingTitle(item)).toLowerCase().includes(query));
+ if(!matches.length)continue;
+ matchCount+=matches.length;
+ const details=document.createElement('details');details.className='recording-day';details.open=!!query||dayFolds.isOpen(group.key);
+ const summary=document.createElement('summary');summary.textContent=group.label;const count=document.createElement('span');count.className='day-count';count.textContent=(query?matches.length+' of ':'')+group.recordings.length+' recording'+(group.recordings.length===1?'':'s');summary.append(count);details.append(summary);
+ details.addEventListener('toggle',()=>{if(details.isConnected&&!query&&!$('search').value.trim()&&details.open!==dayFolds.isOpen(group.key))dayFolds.setOpen(group.key,details.open)});
+ visibleDays.set(group.key,details);
+ $('list').append(details);
+ for(const item of matches){const i=recordings.indexOf(item),selected=item.key===current?.key,b=document.createElement('button');b.className='recording'+(selected?' selected':'');b.setAttribute('aria-pressed',selected?'true':'false');b.setAttribute('aria-label','Play '+item.name);
+ const animal=document.createElement('span');animal.className='animal';animal.textContent=animals[i%animals.length];animal.setAttribute('aria-hidden','true');
+ const text=document.createElement('span');text.className='row-text';const title=document.createElement('span');title.className='row-title';title.textContent=recordingTitle(item);const name=document.createElement('span');name.className='row-name';name.textContent=item.name;name.title=item.name;
+ const bottom=document.createElement('span');bottom.className='row-bottom';const length=document.createElement('span');length.textContent=format(item.duration);const state=document.createElement('span');state.className='row-state';state.textContent=i===0&&recordingTime(item.name)?'First recording':selected?'On the turntable':'WAV';bottom.append(length,state);text.append(title,name,bottom);b.append(animal,text);b.onclick=()=>select(item,true);details.append(b)}
+ }
+ if(!matchCount){const empty=document.createElement('div');empty.className='empty';empty.textContent=query?'No recordings match your search.':'No WAVs yet. Your finished recordings will appear here automatically.';$('list').append(empty)}navigation();
+}
+function select(item,play=false,positionOverride=null){
+ cancelContext();
+ if(current?.key===item.key){if(play)toggle();return}
+ save();mediaReady=false;audio.pause();current=item;mode='short';pendingPosition=Math.max(0,Math.min(positionOverride??(Number(storage.get(positionKey(item)))||0),item.duration));
+ $('track-title').textContent=recordingTitle(item);$('filename').textContent=item.name;$('duration').textContent=format(item.duration);$('elapsed').textContent=format(pendingPosition);$('seek').max=item.duration;$('seek').value=pendingPosition;
+ for(const id of ['play','seek','back','forward'])$(id).disabled=false;
+ loadVersion(pendingPosition,play);storage.set('little-room:last',item.key);render();
+ message(pendingPosition>1?'Picking up where you left off.':'Your place is saved as you listen.');
+}
+function toggle(){cancelContext();if(!current)return;if(audio.paused)audio.play().catch(()=>message('Could not play this recording. Try refreshing.',true));else audio.pause()}
+function playbackUI(){const playing=!audio.paused&&!audio.ended;$('play-icon').setAttribute('href',playing?'#i-pause':'#i-play');$('play').setAttribute('aria-label',playing?'Pause':'Play');$('player').classList.toggle('is-playing',playing)}
+audio.addEventListener('timeupdate',()=>{if(!mediaReady)return;if(contextPreview&&audio.currentTime>=contextPreview.end){finishContext();return;}$('elapsed').textContent=format(audio.currentTime);$('seek').value=audio.currentTime;originalPosition();if(Date.now()-lastSaved>2000){save();lastSaved=Date.now()}});
+audio.addEventListener('play',playbackUI);audio.addEventListener('pause',()=>{playbackUI();save()});
+audio.addEventListener('ended',()=>{if(!mediaReady)return;if(finishContext())return;playbackUI();save();message('All done. Choose another little moment.')});
+audio.addEventListener('error',()=>{cancelContext();message('This recording could not be loaded. Refresh the library and try again.',true)});
+$('play').onclick=toggle;$('back').onclick=()=>{cancelContext();audio.currentTime=Math.max(0,audio.currentTime-10)};$('forward').onclick=()=>{cancelContext();audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10)};
+$('original').onclick=switchVersion;$('context').onclick=hearContext;
+$('previous').onclick=()=>{if(index()>0)select(recordings[index()-1],true)};$('next').onclick=()=>{if(index()<recordings.length-1)select(recordings[index()+1],true)};
+$('seek').oninput=()=>{cancelContext();audio.currentTime=Number($('seek').value);save()};$('volume').oninput=()=>{audio.volume=Number($('volume').value)};
+$('speed').onchange=()=>{cancelContext();audio.playbackRate=Number($('speed').value);storage.set('little-room:speed',$('speed').value)};
+if([...$('speed').options].some(option=>option.value===storage.get('little-room:speed')))$('speed').value=storage.get('little-room:speed');
+$('long-versions').checked=false;
+$('long-versions').onchange=()=>{
+ cancelContext();const previous=current,playing=mediaReady&&!audio.paused&&!audio.ended;
+ const originalSeconds=current?.original&&mediaReady?(mode==='original'?audio.currentTime:Timeline.toOriginal(current.original.segments,audio.currentTime)):null;
+ save();recordings=RecordingVersions.filter(allRecordings,$('long-versions').checked).sort(chronological);
+ $('version-indicator').textContent=$('long-versions').checked?'Long':'Short';
+ const target=recordings.find(item=>previous&&RecordingVersions.id(item)===RecordingVersions.id(previous))||recordings[0];
+ if(target){const position=originalSeconds!==null&&target.original&&previous&&RecordingVersions.id(target)===RecordingVersions.id(previous)?Timeline.toShort(target.original.segments,originalSeconds):null;select(target,playing,position)}
+ else{audio.pause();mediaReady=false;current=null;render();for(const id of ['play','seek','back','forward','original','context'])$(id).disabled=true;message('No '+($('long-versions').checked?'Long':'Short')+' recordings yet.')}
+};
+$('search').oninput=render;window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+document.addEventListener('keydown',event=>{if(event.code==='Space'&&event.target===document.body){event.preventDefault();toggle()}});
+async function refresh(manual=false){if(loading)return;loading=true;$('refresh').disabled=true;try{const response=await fetch('/api/recordings',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();clockCorrection=data.clock_correction||null;$('time-basis').textContent=clockCorrection?'Estimated local time · newest day first':'Recorder time · newest day first';$('clock-note').textContent=clockCorrection?clockCorrection.note:'Times use the recorder’s clock';allRecordings=data.recordings;recordings=RecordingVersions.filter(allRecordings,$('long-versions').checked).sort(chronological);if(current){$('track-title').textContent=playerTitle();if(mediaReady)originalPosition();}$('folder').textContent=data.directory;render();if(!current&&recordings.length)select(recordings.find(item=>item.key===storage.get('little-room:last'))||recordings.find(item=>RecordingVersions.id(item)===RecordingVersions.id({name:(storage.get('little-room:last')||'').split(':')[0]}))||recordings[0]);if(manual)message('Library refreshed. All caught up.')}catch{message('Cannot reach the local player. Make sure its server is running.',true)}finally{loading=false;$('refresh').disabled=false}}
+$('refresh').onclick=()=>refresh(true);refresh();setInterval(refresh,15000);
+let importPolling=false;
+function showImport(state){
+ const busy=state.status==='running';
+ $('import-recordings').disabled=busy;$('import-recordings').setAttribute('aria-busy',String(busy));
+ $('import-status').textContent=state.message||'';
+ return busy;
+}
+async function pollImport(){
+ if(importPolling){setTimeout(pollImport,1500);return}importPolling=true;
+ try{const response=await fetch('/api/import',{cache:'no-store'});if(!response.ok)throw Error();const state=await response.json();if(showImport(state)){setTimeout(pollImport,1500)}else if(state.status==='done'||state.status==='error'){while(loading)await new Promise(resolve=>setTimeout(resolve,100));await refresh()}}
+ catch{$('import-status').textContent='Cannot check the import. Reconnecting…';setTimeout(pollImport,3000)}
+ finally{importPolling=false}
+}
+$('import-recordings').onclick=async()=>{
+ $('import-recordings').disabled=true;$('import-recordings').setAttribute('aria-busy','true');$('import-status').textContent='Starting the recording search…';
+ try{const response=await fetch('/api/import',{method:'POST'});if(!response.ok&&response.status!==409)throw Error();showImport(await response.json());pollImport()}
+ catch{$('import-status').textContent='Could not start the import. Check that the local player is running.';$('import-recordings').disabled=false;$('import-recordings').setAttribute('aria-busy','false')}
+};
+pollImport();
+</script>
+</body>
+</html>

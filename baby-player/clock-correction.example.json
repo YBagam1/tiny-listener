@@ -1,0 +1,5 @@
+{
+  "offset_seconds": 0,
+  "approximate": true,
+  "note": "Optional recorder-specific display offset. Replace with your own calibration."
+}
