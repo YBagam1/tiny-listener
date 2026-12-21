@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "APP_ROOT=%~dp0"
 cd /d "%SystemRoot%\System32"
 set "PYTHONUTF8=1"
 set "PYTHON_ARGS="
@@ -35,7 +36,7 @@ winget install --id Microsoft.VCRedist.2015+.x64 --exact --source winget
 if errorlevel 1 goto failed
 
 :start
-"%PYTHON_EXE%" %PYTHON_ARGS% "%~dp0setup.py" %*
+"%PYTHON_EXE%" %PYTHON_ARGS% "%APP_ROOT%setup.py" %*
 if not errorlevel 1 exit /b 0
 :failed
 echo Setup stopped. See docs\windows.md in the extracted folder for help.
