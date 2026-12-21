@@ -201,12 +201,14 @@ class Importer:
     def copy_stable(self, source, destination=None):
         if any(is_link(parent) for parent in (source, *source.parents)):
             raise ValueError('Symbolic links are skipped')
+        before = source.lstat()
         flags = os.O_BINARY if os.name == 'nt' else os.O_NOFOLLOW | os.O_NONBLOCK
         descriptor = os.open(source, os.O_RDONLY | flags)
         digest = hashlib.sha256()
         with os.fdopen(descriptor, 'rb') as original, (destination.open('xb') if destination else nullcontext()) as copied:
-            before = os.fstat(original.fileno())
-            if signature(before) != signature(source.lstat()):
+            # Windows can report different ctimes for a path and its open handle.
+            opened = os.fstat(original.fileno())
+            if not os.path.samestat(before, opened) or signature(before) != signature(source.lstat()):
                 raise ValueError('Source changed while opening')
             if not stat.S_ISREG(before.st_mode) or not before.st_size or time.time_ns() - before.st_mtime_ns < 2_000_000_000:
                 raise ValueError('Recording is still changing; try again later')
@@ -214,7 +216,7 @@ class Importer:
                 digest.update(chunk)
                 if copied is not None:
                     copied.write(chunk)
-            if signature(before) != signature(os.fstat(original.fileno())):
+            if signature(opened) != signature(os.fstat(original.fileno())):
                 raise ValueError('Recording changed while copying')
         time.sleep(.2)
         if signature(before) != signature(source.lstat()):

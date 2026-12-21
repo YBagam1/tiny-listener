@@ -13,7 +13,7 @@ import wave
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from importer import Importer, windows_volumes
 from server import Player
@@ -196,6 +196,15 @@ class ImportChecks(unittest.TestCase):
         with patch.object(self.importer, 'copy_stable', side_effect=no_copy) as read:
             self.assertEqual(self.run_job()['skipped'], 1)
             self.assertEqual(read.call_count, 1)
+
+    def test_handle_and_path_can_have_different_change_times(self):
+        source = wav(self.downloads / 'sample.wav')
+        info = source.lstat()
+        handle = Mock(st_dev=info.st_dev, st_ino=info.st_ino, st_size=info.st_size,
+                      st_mtime_ns=info.st_mtime_ns, st_ctime_ns=info.st_ctime_ns + 100)
+        with patch('importer.os.fstat', return_value=handle):
+            digest, _ = self.importer.copy_stable(source)
+        self.assertEqual(len(digest), 64)
 
     def test_changing_input_is_refused(self):
         source = wav(self.downloads / 'changing.wav')
