@@ -15,7 +15,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
-from importer import Importer
+from importer import Importer, windows_volumes
 from server import Player
 
 
@@ -54,6 +54,24 @@ class ImportChecks(unittest.TestCase):
         # These are temp directories, not real mounted media.
         self.importer.volume_roots = lambda: iter([self.media])
 
+    def link(self, path, target):
+        try:
+            path.symlink_to(target, target_is_directory=target.is_dir())
+        except OSError as error:
+            if getattr(error, 'winerror', None) == 1314:
+                self.skipTest('Creating symbolic links requires Windows Developer Mode or administrator rights')
+            raise
+
+    def test_windows_only_removable_drive_roots(self):
+        fixed, removable = self.root.anchor, self.root.anchor
+        if os.name == 'nt':
+            fixed, removable = 'C:\\', 'E:\\'
+        with patch('os.listvolumes', create=True, return_value=['system','unavailable','recorder']), \
+                patch('os.listmounts', create=True, side_effect=[[fixed],OSError(),[str(self.root),removable]]), \
+                patch('ctypes.windll', create=True) as windows:
+            windows.kernel32.GetDriveTypeW.side_effect = [3,2]
+            self.assertEqual(list(windows_volumes()), [(Path(removable),'recorder')])
+
     def run_job(self):
         self.assertTrue(self.importer.start())
         limit = time.monotonic() + 5
@@ -72,8 +90,8 @@ class ImportChecks(unittest.TestCase):
         for folder in ['final', 'processed', 'logs', '.hidden']:
             wav(self.media / folder / 'excluded.wav', 3)
         wav(self.downloads / 'nested' / 'not-direct.wav', 4)
-        (self.media / 'linked.wav').symlink_to(source)
-        (self.media / 'linked-folder').symlink_to(self.downloads)
+        self.link(self.media / 'linked.wav', source)
+        self.link(self.media / 'linked-folder', self.downloads)
         result = self.run_job()
         self.assertEqual((result['imported'], result['skipped'], result['failed']), (2, 1, 1))
         self.assertFalse(source.exists())
@@ -101,7 +119,7 @@ class ImportChecks(unittest.TestCase):
         old = time.time() - 10
         os.utime(truncated, (old, old))
         link = self.downloads / 'symlink.wav'
-        link.symlink_to(truncated)
+        self.link(link, truncated)
         result = self.run_job()
         self.assertEqual(result['imported'], 0)
         self.assertEqual(result['failed'], 4)
@@ -235,7 +253,7 @@ class ImportChecks(unittest.TestCase):
         self.assertEqual(self.run_job()['imported'], 0)
         destination = self.root / 'elsewhere'
         destination.mkdir()
-        (self.root / 'linked-output').symlink_to(destination)
+        self.link(self.root / 'linked-output', destination)
         unsafe = Importer(self.root / 'linked-output', self.downloads, self.root / 'absent', runner=fake_runner)
         unsafe.work()
         self.assertEqual(unsafe.snapshot()['status'], 'error')

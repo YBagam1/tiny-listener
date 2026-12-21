@@ -12,6 +12,9 @@ import wave
 from pathlib import Path
 
 def tool_path(name):
+    if os.name == 'nt':
+        from windows_tools import tool_path as windows_tool_path
+        return windows_tool_path(name)
     found=shutil.which(name)
     choices=([Path(found)] if found else [])+[Path(prefix)/'bin'/name for prefix in ['/opt/homebrew','/usr/local']]
     return next((p for p in choices if p.is_file()),choices[-1])

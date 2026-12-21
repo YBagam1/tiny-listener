@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import re
 import wave
 from functools import partial
@@ -11,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from importer import Importer
+from importer import Importer, is_link
 
 
 def clock_correction():
@@ -79,7 +80,7 @@ class Player(BaseHTTPRequestHandler):
 
     def audio_file(self, name):
         file = self.directory/name
-        if (not name or Path(name).name != name or file.is_symlink() or
+        if (not name or (os.name == 'nt' and ':' in name) or Path(name).name != name or is_link(file) or
                 not file.is_file() or file.suffix.lower() != '.wav' or
                 file.resolve().parent != self.directory):
             return None
@@ -94,10 +95,10 @@ class Player(BaseHTTPRequestHandler):
         prefix=stem if version=='speech' else stem+'-'+version
         mapping = self.directory.parent/'logs'/(prefix+'-time-map.csv')
         try:
-            if processed.is_symlink() or mapping.is_symlink() or mapping.parent.is_symlink():
+            if is_link(processed) or is_link(mapping) or is_link(mapping.parent):
                 return None
             originals = [p for p in processed.iterdir() if p.name.lower() == (stem+'-original.wav').lower()
-                         and p.is_file() and not p.is_symlink()]
+                         and p.is_file() and not is_link(p)]
             if len(originals) != 1:
                 return None
             original = originals[0]
@@ -149,7 +150,7 @@ class Player(BaseHTTPRequestHandler):
                 recordings = []
                 if self.directory.is_dir():
                     for file in sorted(self.directory.iterdir()):
-                        if file.is_symlink() or not file.is_file() or file.suffix.lower() != '.wav':
+                        if is_link(file) or not file.is_file() or file.suffix.lower() != '.wav':
                             continue
                         try:
                             stat = file.stat()

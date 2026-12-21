@@ -19,7 +19,12 @@ with tempfile.TemporaryDirectory() as folder:
         audio.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
         audio.writeframes(b'\0' * 32000)
     (folder/'ignore.txt').write_text('private')
-    (folder/'link.wav').symlink_to(recording)
+    try:
+        (folder/'link.wav').symlink_to(recording)
+    except OSError as error:
+        if getattr(error, 'winerror', None) != 1314:
+            raise
+        print('Skipping symlink fixture because this Windows account cannot create links.')
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Player, directory=folder.resolve())) as server:
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()

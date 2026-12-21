@@ -20,6 +20,23 @@ SYSTEM_VOLUMES = {'macintosh hd', 'macintosh hd - data', 'data', 'preboot', 'rec
 GENERATED = {'final', 'processed', 'logs'}
 
 
+def is_link(path):
+    return path.is_symlink() or (os.name == 'nt' and path.is_junction())
+
+
+def windows_volumes():
+    from ctypes import windll
+    for volume in os.listvolumes():
+        try:
+            for drive in os.listmounts(volume):
+                root = Path(drive)
+                # DRIVE_REMOVABLE only. Do not recurse into fixed or network drives.
+                if root.is_absolute() and root == Path(root.anchor) and windll.kernel32.GetDriveTypeW(drive) == 2:
+                    yield root, volume
+        except OSError:
+            continue
+
+
 def signature(info):
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
@@ -40,7 +57,7 @@ def validate_wav(path):
 
 
 def validate_result(archive, final, mapping, settings):
-    if any(path.is_symlink() for path in [archive, final, mapping, settings]):
+    if any(is_link(path) for path in [archive, final, mapping, settings]):
         raise ValueError("Linked output is not a completed import")
     original_duration, duration = validate_wav(archive), validate_wav(final)
     try:
@@ -79,7 +96,7 @@ class Importer:
     def __init__(self, output, downloads=None, volumes=None, script=None, runner=None):
         self.output = Path(output)
         self.downloads = Path(downloads) if downloads is not None else Path.home() / 'Downloads'
-        self.volumes = Path(volumes) if volumes is not None else Path('/Volumes')
+        self.volumes = Path(volumes) if volumes is not None else None
         self.script = Path(script) if script is not None else Path(__file__).resolve().parents[1] / 'shorten_audio.py'
         self.runner = runner or self.run_script
         self.volume_ids = {}
@@ -122,13 +139,17 @@ class Importer:
 
     def volume_roots(self):
         try:
-            roots = sorted(self.volumes.iterdir())
+            if self.volumes is None and os.name == 'nt':
+                self.volume_ids = dict(windows_volumes())
+                yield from self.volume_ids
+                return
+            roots = sorted((self.volumes or Path('/Volumes')).iterdir())
         except OSError:
             return
         for root in roots:
             try:
                 if (root.name.startswith('.') or root.name.lower() in SYSTEM_VOLUMES or
-                        root.is_symlink() or not root.is_dir() or not os.path.ismount(root) or
+                        is_link(root) or not root.is_dir() or not os.path.ismount(root) or
                         root.stat().st_dev == Path('/').stat().st_dev or not self.external_media(root)):
                     continue
                 yield root
@@ -146,7 +167,8 @@ class Importer:
             for directory, folders, files in os.walk(root, followlinks=False):
                 folders[:] = sorted(name for name in folders if not name.startswith('.') and
                                     name.lower() not in GENERATED and
-                                    not (Path(directory) / name).is_symlink())
+                                    name.lower() not in {'$recycle.bin', 'system volume information'} and
+                                    not is_link(Path(directory) / name))
                 for name in sorted(files):
                     if not name.startswith('.') and Path(name).suffix.lower() == '.wav':
                         yield Path(directory) / name, False
@@ -177,12 +199,15 @@ class Importer:
                 temporary.unlink(missing_ok=True)
 
     def copy_stable(self, source, destination=None):
-        if any(parent.is_symlink() for parent in (source, *source.parents)):
+        if any(is_link(parent) for parent in (source, *source.parents)):
             raise ValueError('Symbolic links are skipped')
-        descriptor = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        flags = os.O_BINARY if os.name == 'nt' else os.O_NOFOLLOW | os.O_NONBLOCK
+        descriptor = os.open(source, os.O_RDONLY | flags)
         digest = hashlib.sha256()
         with os.fdopen(descriptor, 'rb') as original, (destination.open('xb') if destination else nullcontext()) as copied:
             before = os.fstat(original.fileno())
+            if signature(before) != signature(source.lstat()):
+                raise ValueError('Source changed while opening')
             if not stat.S_ISREG(before.st_mode) or not before.st_size or time.time_ns() - before.st_mtime_ns < 2_000_000_000:
                 raise ValueError('Recording is still changing; try again later')
             for chunk in iter(lambda: original.read(1024 * 1024), b''):
@@ -217,19 +242,19 @@ class Importer:
         return candidate
 
     def prepare(self):
-        if any(path.is_symlink() for path in (self.output, *self.output.parents)):
+        if any(is_link(path) for path in (self.output, *self.output.parents)):
             raise ValueError('Output folders must not be symbolic links')
         self.output.mkdir(parents=True, exist_ok=True)
         for folder in GENERATED:
             path = self.output / folder
-            if path.is_symlink():
+            if is_link(path):
                 raise ValueError('Output folders must not be symbolic links')
             path.mkdir(exist_ok=True)
 
     def known_hashes(self):
         known = set()
         for path in (self.output / 'processed').iterdir():
-            if path.is_symlink() or not path.is_file() or path.suffix.lower() != '.wav':
+            if is_link(path) or not path.is_file() or path.suffix.lower() != '.wav':
                 continue
             try:
                 if not path.stem.lower().endswith('-original'):
@@ -244,7 +269,7 @@ class Importer:
         return known
 
     def import_one(self, source, remove_original, working, known):
-        if any(parent.is_symlink() for parent in (source, *source.parents)):
+        if any(is_link(parent) for parent in (source, *source.parents)):
             raise ValueError('Symbolic links are skipped')
         info = source.lstat()
         if not stat.S_ISREG(info.st_mode) or not info.st_size or time.time_ns() - info.st_mtime_ns < 2_000_000_000:
