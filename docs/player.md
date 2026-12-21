@@ -15,7 +15,8 @@ After [setup](../README.md), open [Little Listening Room](http://127.0.0.1:8765/
 1. Connect your recorder and wait until you can see its files. You can also put WAVs directly in **Downloads**, outside any subfolder.
 2. Click **Find & load new recordings** below the list. This checks WAVs at the top of Downloads. It also searches recognized external drives and their subfolders. Disconnect unrelated drives first if you want to exclude them.
 3. Wait for the spinner to stop before unplugging the recorder. The message shows how many files loaded, how many were already imported and how many were skipped or failed. Long recordings can take time.
-4. Click a recording to play it. The list updates after import.
+4. If **When was this recorded?** appears, enter the original start or end time, or choose **Skip for now**. [See the clock guide](library.md#correct-an-inaccurate-recorder-clock).
+5. Click a recording to play it. The list updates after import.
 
 The importer leaves files on the recorder. It moves a new Downloads original into **processed** after saving and checking both versions. It skips known recordings on later scans. See [Library and file management](library.md) before moving or renaming anything.
 
@@ -78,4 +79,4 @@ In the example above, **4:23 in Short** and **5:53 in Long** both match **8:13 i
 | A file was skipped or failed | Wait for copying to finish. Check that the file is a complete, nonempty PCM WAV. A file with no detected speech can also fail. The importer keeps the source. |
 | A voice is missing or hard to hear | Try Long at **0.75×**. For anything important, check Original. Speech detection can miss faint voices and young children. |
 | Original or context is disabled | Context is available from Short and Long only. Check for the matching original in **processed** and time map in **logs**. After restoring missing files, reload the page. |
-| Dates look wrong or unknown | The player reads the start time from names like `R20250614-103000.wav`. Other names may appear under **Recording date unknown**. An **≈** marks an estimated time. See [recorder clock settings](library.md). |
+| Dates look wrong or unknown | Click **Set time** in the library and choose a recording, even if it appears under **Recording date unknown**. An **≈** marks an estimate. See [recorder clock settings](library.md#correct-an-inaccurate-recorder-clock). |

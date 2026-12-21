@@ -304,6 +304,8 @@ class Importer:
             settings=result/'logs'/(prefix+'-settings.json')
             validate_result(archive, final, mapping, settings)
             metadata=json.loads(settings.read_text());metadata.update(source=str(source),source_sha256=digest)
+            if not remove_original:
+                metadata['usb_modified_ns'] = before[3]
             settings.write_text(json.dumps(metadata,indent=2)+'\n')
         if digest_file(archive) != digest:
             raise ValueError('Processing did not produce a complete matching result')

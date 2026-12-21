@@ -29,9 +29,9 @@ with tempfile.TemporaryDirectory() as folder:
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
 
-        def request(path, method='GET', headers=None):
+        def request(path, method='GET', headers=None, payload=None):
             connection = http.client.HTTPConnection('127.0.0.1', server.server_port)
-            connection.request(method, path, headers=headers or {})
+            connection.request(method, path, headers=headers or {}, body=payload)
             response = connection.getresponse()
             status, received, body = response.status, dict(response.getheaders()), response.read()
             connection.close()
@@ -86,6 +86,29 @@ with tempfile.TemporaryDirectory() as folder:
                 assert item['version']==version and item['recording_id']==stem
                 assert item['original']['name']==original.name
                 assert request('/original/'+paired.name,headers={'Range':'bytes=44-99'})[2]==original.read_bytes()[44:100]
+            def save(mode, seconds, name=paired.name, origin=None):
+                return request('/api/clock', 'POST', {
+                    'Origin': origin or f'http://127.0.0.1:{server.server_port}',
+                    'Content-Type': 'application/json'
+                }, json.dumps(dict(mode=mode, seconds=seconds, name=name)))[0]
+
+            def clock():
+                return json.loads(request('/api/recordings')[2])['clock_correction']
+
+            assert save('filename', 12, origin='https://example.com') == 403
+            assert save('single', 12, name='../bad.wav') == 400
+            assert save('filename', True) == 400
+            assert save('usb', float('nan')) == 400
+            assert save('invalid', 3600) == 400
+            assert save('dismiss', None) == 200 and clock()['dismissed']
+            assert save('filename', 0) == 200 and clock()['offset_seconds'] == 0
+            assert save('single', 1700000000) == 200 and clock()['starts'][stem] == 1700000000
+            assert save('filename', -7200) == 200 and stem not in clock()['starts']
+            assert save('usb', 3600) == 200 and clock()['usb_offset_seconds'] == 3600
+            assert clock()['offset_seconds'] == -7200
+            assert save('reset', None) == 200
+            assert json.loads((root/'logs'/'recording-times.json').read_text()) == {'dismissed':True}
+            assert paired.read_bytes() == payload
             mapping.write_text('invalid mapping')
             item = next(x for x in json.loads(request('/api/recordings')[2])['recordings'] if x['name'] == clip.name)
             assert item['original'] is None

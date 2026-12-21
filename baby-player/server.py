@@ -12,18 +12,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import recording_clock
 from importer import Importer, is_link
-
-
-def clock_correction():
-    try:
-        config = json.loads(Path(__file__).with_name('clock-correction.json').read_text())
-        offset = config['offset_seconds']
-        if isinstance(offset, bool) or not isinstance(offset, (int, float)) or not math.isfinite(offset):
-            return None
-        return dict(offset_seconds=offset, note=config.get('note', 'Estimated times from clock calibration'))
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
 
 
 class Player(BaseHTTPRequestHandler):
@@ -48,7 +38,7 @@ class Player(BaseHTTPRequestHandler):
         if self.command != 'HEAD':
             self.wfile.write(data)
 
-    def trusted_import_request(self):
+    def trusted_request(self):
         try:
             host = urlsplit('http://' + self.headers.get('Host', ''))
             origin = urlsplit(self.headers.get('Origin', ''))
@@ -62,8 +52,11 @@ class Player(BaseHTTPRequestHandler):
             return False
 
     def do_POST(self):
-        if not self.trusted_import_request():
+        if not self.trusted_request():
             self.send_error(403)
+            return
+        if self.path == '/api/clock':
+            self.set_clock()
             return
         if self.path != '/api/import' or self.importer is None:
             self.send_error(404)
@@ -74,6 +67,22 @@ class Player(BaseHTTPRequestHandler):
             return
         started = self.importer.start()
         self.json_response(202 if started else 409, self.importer.snapshot())
+
+    def set_clock(self):
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if (not 0 < size <= 4096 or self.headers.get('Transfer-Encoding') or
+                    self.headers.get_content_type() != 'application/json'):
+                raise ValueError('Invalid request')
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict) or not isinstance(data.get('name'), str) or not self.audio_file(data['name']):
+                raise ValueError('Unknown recording')
+            recording_clock.update(self.directory.parent/'logs', data['name'], data.get('mode'), data.get('seconds'))
+            self.json_response(200, {'saved': True})
+        except (ValueError, TypeError, RecursionError):
+            self.send_error(400, 'Check the recording and clock settings')
+        except OSError:
+            self.send_error(500, 'Could not save the clock settings')
 
     def do_HEAD(self):
         self.do_GET()
@@ -148,6 +157,8 @@ class Player(BaseHTTPRequestHandler):
                 self.json_response(200, self.importer.snapshot())
             elif path == '/api/recordings':
                 recordings = []
+                logs = self.directory.parent/'logs'
+                indexed = recording_clock.indexed_times(logs)
                 if self.directory.is_dir():
                     for file in sorted(self.directory.iterdir()):
                         if is_link(file) or not file.is_file() or file.suffix.lower() != '.wav':
@@ -159,12 +170,13 @@ class Player(BaseHTTPRequestHandler):
                             linked = self.original_link(file, duration)
                             original = dict(name=linked['file'].name, duration=linked['duration'], segments=linked['segments']) if linked else None
                             match=re.fullmatch(r'(.+)-(short|long)\.wav',file.name,re.I)
-                            recording_id,version=match.groups() if match else (file.stem[:-7] if file.stem.endswith('-speech') else file.stem,'short')
-                            recordings.append(dict(name=file.name, duration=duration, size=stat.st_size, original=original, version=version.lower(), recording_id=recording_id,
+                            version = match[2] if match else 'short'
+                            recordings.append(dict(name=file.name, duration=duration, size=stat.st_size, original=original, version=version.lower(), recording_id=recording_clock.recording_id(file.name),
+                                                   usb_start_seconds=recording_clock.usb_start(logs, file, indexed),
                                                    key=f'{file.name}:{stat.st_size}:{stat.st_mtime_ns}'))
                         except (OSError, wave.Error, EOFError):
                             continue
-                data = json.dumps(dict(directory=str(self.directory), recordings=recordings, clock_correction=clock_correction())).encode()
+                data = json.dumps(dict(directory=str(self.directory), recordings=recordings, clock_correction=recording_clock.load(logs))).encode()
                 self.respond_headers(200, 'application/json; charset=utf-8', len(data))
                 self.end_headers()
                 if self.command != 'HEAD':

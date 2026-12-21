@@ -49,6 +49,6 @@ Get-FileHash .\tiny-listener-windows.zip -Algorithm SHA256
 
 ## Update or remove the app
 
-Stop the player first. To update, extract the new release into a fresh folder. If you calibrated the recorder clock, copy `baby-player\clock-correction.json` from the previous installation into the new one. Start the new launcher. It reuses the same Downloads library.
+Stop the player first. To update, extract the new release into a fresh folder. New clock settings stay in the library. If you previously used a manual JSON calibration, copy `baby-player\clock-correction.json` from the previous installation into the new one. Start the new launcher. It reuses the same Downloads library.
 
 To remove the player, remove the extracted folder, its desktop shortcut and `%LOCALAPPDATA%\Tiny Listener\tools`. Preserve your library and any custom calibration you need. Python and the Microsoft runtime can be shared by other apps.

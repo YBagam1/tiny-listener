@@ -22,8 +22,9 @@ The player opens in your browser as **Little Listening Room** at [127.0.0.1:8765
 1. **Prepare the files.** Connect your recorder as a USB drive, or copy a finished PCM WAV directly into Downloads. For a trial, use a copy of a short voice recording.
 2. **Check what will be imported.** The button scans **all** WAVs directly in Downloads and looks inside folders on supported external drives. Move unrelated Downloads WAVs into a subfolder and disconnect unrelated drives first.
 3. Click **Find & load new recordings**. Leave the recorder connected until the spinner stops. The app leaves files on the recorder. It moves successfully imported Downloads originals into `Downloads/processed`.
-4. **Click a recording** to play the Short version. Try **1.5×** playback and the forward **10** button. Turn on **Long versions** if quiet speech seems missing.
-5. **Check a cut.** Try **Hear context · ±10s** for a quick replay with the surrounding audio. Choose **Hear Original here** to keep listening to the uncut version.
+4. **Check the clock.** On first use, enter a known start or end time for one original recording, or skip this step. You can return to [Set time](docs/library.md#correct-an-inaccurate-recorder-clock) even if the filename has no date.
+5. **Click a recording** to play the Short version. Try **1.5×** playback and the forward **10** button. Turn on **Long versions** if quiet speech seems missing.
+6. **Check a cut.** Try **Hear context · ±10s** for a quick replay with the surrounding audio. Choose **Hear Original here** to keep listening to the uncut version.
 
 For the next batch, reopen the launcher and click **Find & load new recordings** again. Completed imports are skipped. **Refresh** only checks the finished library. When processing is done, press **Ctrl+C** in the launcher window to stop the player.
 

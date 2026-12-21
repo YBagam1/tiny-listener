@@ -48,29 +48,34 @@ The importer checks that both saved versions, their settings and their time maps
 1. Wait for imports to finish. Stop the player with **Ctrl+C** in its launcher window.
 2. Copy **processed**, **final** and **logs** together to private storage. Keep a backup outside Downloads before using any download cleanup tool.
 3. On a new computer, install the app, then stop it. Copy those three folders into the new home folder’s Downloads directory. For an existing library, back it up first and check for name conflicts. Avoid overwriting existing recordings.
-4. If you use a clock correction, transfer the separate file described below. Start the player and test a recording in Short, Long and Original before removing any old copy.
+4. New time settings travel with logs. If you use a legacy clock correction, transfer the separate file described below. Start the player and test a recording in Short, Long and Original before removing any old copy.
 
 Playback positions and speed are saved in the browser. They do not travel with these folders.
 
 ## Correct an inaccurate recorder clock
 
-Tiny Listener reads the start time from filenames beginning with `RYYYYMMDD-HHMMSS`. For example, `R20250115-120000.WAV` means 15 January 2025 at 12:00:00. Files with unrecognized dates still play and show **Recording time unknown**.
+When the first recordings appear in a library without a saved clock, **When was this recorded?** opens. If you do not remember the time, choose **Skip for now**. You can always click **Set time** beside the recorder time in the library.
 
-1. Make a short test recording. Note its actual **start** date and time. If you only know when it ended, subtract its **original** duration.
-2. Calculate **actual start minus filename start**, including any difference in days. For a file labeled 12:00 that actually began at 13:00 on the same day, use `3600`. If it began at 11:30, use `-1800`.
-3. Find the active `baby-player` folder. On Mac it is in Downloads. On Windows it is inside the extracted app folder. Copy `clock-correction.example.json` there as `clock-correction.json`. Use a plain-text editor and make sure the file has no extra `.txt` extension.
-4. For the one-hour example, save the following content.
+1. Choose a recording you recognize. You can also make a short test recording and note the exact time you stop it.
+2. Select **Start** or **End**. Use the time of the full original recording. End is available when the original is linked. The player subtracts its full length, including the parts that were cut.
+3. Enter the local date and time. Include the correct day if the recording crossed midnight.
+4. Check which files the change will affect, then choose **Save time**. Check a second recording to make sure the adjustment fits.
 
-   ```json
-   {
-     "offset_seconds": 3600,
-     "note": "Estimated from a known start time"
-   }
-   ```
+<img src="images/clock.png" width="480" alt="Recorder clock setup with a recording selected, its end date and time, and the option to adjust other dated recordings">
 
-5. Click **Refresh** and check another recording. Corrected times show **≈**. Move the custom JSON file out of the app folder and refresh to restore the recorder’s times.
+| What the app finds | How to set the time |
+| --- | --- |
+| A date and time in the filename | Confirm the suggested start or enter the correct time. Leave **Apply this clock adjustment to other dated recordings** checked to apply the same difference to existing and future dated files. Uncheck it to adjust one recording. |
+| An undated file with original USB timestamps | By default only the chosen recording changes. Enable **Estimate other undated USB recordings from file times** if the recorder updates its files when it stops recording. This uses each file’s last modification time and original duration. Some recorders or copy tools change those times. Verify the estimates. |
+| No reliable timestamp | Set each recording separately. A sequence number alone cannot tell the app when you stopped and restarted recording. The app never treats the time it processed a file as the recording time. |
 
-One correction applies to the whole library. A reset, daylight saving change or clock drift can make older estimates inaccurate. This setting changes the clock display and day grouping only. The WAVs, names, and playback time maps stay the same.
+The player recognizes year-first names such as `R20250115-120000.WAV`, `20250115_120000.wav` and `REC_2025-01-15_12-00-00.wav`. For older USB imports, it looks for matching file times in the saved USB index. A new import is usually unnecessary.
+
+**Example.** A file is labeled 12:00 and lasts 5 minutes. You know you stopped the recorder at 17:10. Select **End** and enter 17:10 on the actual date. The player shows a start of about 17:05. A second dated recording labeled 13:00 on the same recorder day will start at about 18:05 if you apply the adjustment to other files.
+
+The **≈** symbol marks estimated times. Grouping, search and the clock during playback update together. The adjustment leaves audio, filenames and playback time maps unchanged. Each library has one adjustment for dated files and one optional adjustment for undated USB files. A time set for a single recording takes priority. If you use different recorders or a recorder resets, check before applying one adjustment to the whole library.
+
+**Where it is saved.** The player stores choices in `logs/recording-times.json` on this computer. They survive a restart or browser change. **Reset times** clears all adjustments made through the player, including individual entries. If you used an older `baby-player/clock-correction.json`, the app still reads it as the default for dated files. Keep that file when moving an older installation.
 
 ## Optional command line
 

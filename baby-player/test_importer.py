@@ -1,5 +1,7 @@
 """Fixture-only checks: python3 -m unittest -v test_importer.py."""
 import http.client
+from datetime import datetime
+import recording_clock
 import json
 import os
 import plistlib
@@ -125,6 +127,26 @@ class ImportChecks(unittest.TestCase):
         self.assertEqual(result['failed'], 4)
         self.assertTrue(link.is_symlink())
         self.assertTrue(truncated.exists())
+
+    def test_usb_clock_from_device_and_earlier_index(self):
+        self.importer.volume_ids = {self.media: 'USB-A'}
+        usb = wav(self.media / 'clip.wav')
+        wav(self.downloads / 'download.wav', 7)
+        modified = usb.stat().st_mtime_ns
+        self.assertEqual(self.run_job()['imported'], 2)
+        logs = self.output / 'logs'
+        index = recording_clock.indexed_times(logs)
+        expected = (datetime.fromtimestamp(modified / 1e9) - datetime(1970,1,1)).total_seconds() - .1
+        self.assertIsNone(recording_clock.usb_start(logs, Path('download-short.wav'), index))
+        for version in ('short','long'):
+            file = Path('clip-'+version+'.wav')
+            self.assertEqual(recording_clock.usb_start(logs, file, {}), expected)
+            path = logs / (file.stem+'-settings.json')
+            data = json.loads(path.read_text())
+            del data['usb_modified_ns']
+            path.write_text(json.dumps(data))
+            self.assertEqual(recording_clock.usb_start(logs, file, index), expected)
+            self.assertIsNone(recording_clock.usb_start(logs, file, {}))
 
     def test_duplicate_is_hashed_before_any_copy(self):
         source = wav(self.media / 'recording.wav')

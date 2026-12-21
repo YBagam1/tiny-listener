@@ -20,3 +20,18 @@ assert.equal(start,Date.UTC(2025,0,15,13,0));
 assert.equal(start+90000,Date.UTC(2025,0,15,13,1,30));
 assert.equal([...files,{name:'unknown.wav'}].sort(context.chronological).at(-1).name,'unknown.wav');
 console.log('Passed: filename validation, chronological order, approximate clock correction and anchor end time.');
+
+context.clockCorrection = null;
+for (const name of ['20250115_120000.WAV','REC_2025-01-15_12-00-00-short.wav','20250115120000-long.wav','REC2025.01.15 12.00.00.wav']) {
+ assert.equal(context.recordingTime(name).order,Date.UTC(2025,0,15,12),name);
+}
+assert.equal(context.recordingTime('REC_20250115_250000.wav'),null);
+assert.equal(context.recordingTime('REC_0001-short.wav'),null);
+context.clockCorrection={offset_seconds:3600, starts:{REC_0001:Date.UTC(2025,0,15,23,59)/1000}};
+for(const version of ['long','short']) assert.equal(context.recordingTime('REC_0001-'+version+'.wav').order,Date.UTC(2025,0,15,23,59));
+context.clockCorrection.usbStarts=new Map([['REC_0002',Date.UTC(2025,0,15,23,45)/1000]]);
+assert.equal(context.recordingTime('REC_0002-short.wav'),null);
+context.clockCorrection.usb_offset_seconds=1800;
+assert.equal(context.recordingTime('REC_0002-long.wav').order,Date.UTC(2025,0,16,0,15));
+assert.equal(context.recordingTime('REC_0003-short.wav'),null);
+console.log('Passed: additional filename formats, single-recording times and opt-in USB estimates.');
