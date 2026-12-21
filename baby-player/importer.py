@@ -345,7 +345,8 @@ class Importer:
                     with tempfile.TemporaryDirectory(prefix='.recording-import-', dir=self.output) as working:
                         result = self.import_one(source, remove_original, Path(working), known)
                     self.update(**{result: self.snapshot()[result] + 1})
-                except (OSError, ValueError, wave.Error, EOFError, subprocess.SubprocessError):
+                except (OSError, ValueError, wave.Error, EOFError, subprocess.SubprocessError) as error:
+                    print(f'Could not import {source.name!r}: {error!r}', file=sys.stderr, flush=True)
                     self.update(failed=self.snapshot()['failed'] + 1)
             state = self.snapshot()
             self.update(status='done', message=f"Finished: {state['imported']} loaded, {state['skipped']} already imported, "

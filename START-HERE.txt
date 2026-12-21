@@ -1,12 +1,26 @@
-TINY LISTENER — MAC SETUP
+TINY LISTENER
 
-Read README.md for the full installation and usage instructions.
+Extract the whole ZIP first. Keep the files together.
 
-Recommended: Apple Silicon, macOS 15 or newer, and Homebrew.
-From this folder, run: /bin/zsh "Setup and Start.command"
+Mac
+  Open "Setup and Start.command". If Homebrew is missing, follow the
+  instructions it opens, then press Return in the waiting Terminal.
+  https://github.com/YBagam1/tiny-listener/blob/main/docs/mac.md
 
-The launcher installs missing tools and opens the local player. Keep Terminal open.
-The app and the processed/final/logs library are installed in Downloads.
-No recordings, transcripts, or personal clock calibration are included.
+Windows 11 x64
+  Keep the extracted folder. Open "Setup and Start.cmd".
+  https://github.com/YBagam1/tiny-listener/blob/main/docs/windows.md
 
-The source is MIT licensed. Contributors can find the project layout and test commands in CONTRIBUTING.md.
+Keep the launcher open. Wait for Little Listening Room in your browser.
+If needed, open http://127.0.0.1:8765/ on the same computer.
+
+Connect a recorder or put a copy of a WAV directly in Downloads.
+"Find & load new recordings" scans ALL eligible WAVs in Downloads and
+on supported external drives. It leaves recorder files in place and
+archives successful Downloads inputs in Downloads/processed.
+Wait until the spinner stops, then click a recording to listen.
+
+Illustrated player guide
+https://github.com/YBagam1/tiny-listener/blob/main/docs/player.md
+
+The same guides and screenshots are in the docs folder.

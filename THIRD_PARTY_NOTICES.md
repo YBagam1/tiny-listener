@@ -12,7 +12,12 @@ The installer verifies this checksum before using the model. The Buzz applicatio
 
 ## Separately installed tools
 
-FFmpeg and whisper.cpp are installed through Homebrew, not included as executables in this repository. They retain their upstream licenses and dependency notices.
+Tiny Listener installs FFmpeg and whisper.cpp separately. Each tool retains its upstream license and dependency notices.
+
+- On Mac, setup uses Homebrew.
+- On Windows, setup downloads the [FFmpeg essentials build](https://github.com/GyanD/codexffmpeg/releases/tag/9.1) and the [whisper.cpp x64 build](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2). The exact download URLs and SHA-256 checksums are in [windows_tools.py](windows_tools.py). The launcher uses WinGet for missing Python or Microsoft Visual C++ runtime prerequisites.
+
+### Upstream projects
 
 - FFmpeg: https://ffmpeg.org/legal.html
 - whisper.cpp: https://github.com/ggml-org/whisper.cpp

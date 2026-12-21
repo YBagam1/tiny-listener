@@ -1,83 +1,48 @@
 # Tiny Listener
 
-A playful local audio player that turns long WAV recordings into shorter versions you can review. It combines speech detection, gentle noise reduction, and a browser player. The player opens as **Little Listening Room**.
+Turn hours of WAV audio into a shorter listen. **Tiny Listener** keeps two speech-focused versions and the untouched original. When a cut sounds abrupt, you can hear what happened around it without hunting through the full recording.
 
-Audio processing stays on your Mac. There are no API keys, transcription fees, analytics, or audio uploads. This app detects likely speech; it does not transcribe conversations.
+[**Mac download**](https://github.com/YBagam1/tiny-listener/releases/latest/download/tiny-listener-macos.zip) · [**Windows download**](https://github.com/YBagam1/tiny-listener/releases/latest/download/tiny-listener-windows.zip) · [**Illustrated player guide**](docs/player.md)
 
-## What it does
+[![Little Listening Room showing a sample library, recording timeline and playback controls](docs/images/player.png)](docs/player.md)
 
-- Creates **Short** and **Long** versions with one unmodified **Original**.
-- Maps every kept section back to its original timestamp.
-- Jumps from a shortened recording to the same point in the original, including a ten-second context preview.
-- Groups recordings by day and remembers playback positions in the browser.
-- Finds WAVs in Downloads and mounted USB media on demand.
-- Skips completed USB recordings using a persistent file index. Changed or unfamiliar files are hashed before copying.
+## Install
 
-Speech detection can miss faint speech or toddlers' words and can retain noise. Keep and review the originals when accuracy matters.
+Choose your computer. Extract the ZIP before opening the launcher. You need internet access for the first setup.
 
-## Install on a Mac
+| Computer | Open this file | Step-by-step help |
+| --- | --- | --- |
+| Mac, preferably Apple Silicon with macOS 15 or later | `Setup and Start.command` | [Mac setup and Homebrew](docs/mac.md) |
+| Windows 11, 64-bit Intel or AMD | `Setup and Start.cmd` | [Windows setup and prerequisites](docs/windows.md) |
 
-Recommended: **Apple Silicon and macOS 15 or newer**, with [Homebrew](https://docs.brew.sh/Installation). Older macOS and Intel configurations can require unsupported source builds; they are not tested for this project.
+The player opens in your browser as **Little Listening Room** at [127.0.0.1:8765](http://127.0.0.1:8765/). Keep the launcher window open. The address works on the computer running Tiny Listener.
 
-1. Download the repository ZIP using **Code → Download ZIP**, then extract it. Or clone it:
+## Your first recording
 
-   ```sh
-   git clone https://github.com/YBagam1/tiny-listener.git
-   cd tiny-listener
-   ```
+1. **Prepare the files.** Connect your recorder as a USB drive, or copy a finished PCM WAV directly into Downloads. For a trial, use a copy of a short voice recording.
+2. **Check what will be imported.** The button scans **all** WAVs directly in Downloads and looks inside folders on supported external drives. Move unrelated Downloads WAVs into a subfolder and disconnect unrelated drives first.
+3. Click **Find & load new recordings**. Leave the recorder connected until the spinner stops. The app leaves files on the recorder. It moves successfully imported Downloads originals into `Downloads/processed`.
+4. **Click a recording** to play the Short version. Try **1.5×** playback and the forward **10** button. Turn on **Long versions** if quiet speech seems missing.
+5. **Check a cut.** Try **Hear context · ±10s** for a quick replay with the surrounding audio. Choose **Hear Original here** to keep listening to the uncut version.
 
-2. In Terminal, enter the extracted project folder and run:
+For the next batch, reopen the launcher and click **Find & load new recordings** again. Completed imports are skipped. **Refresh** only checks the finished library. When processing is done, press **Ctrl+C** in the launcher window to stop the player.
 
-   ```sh
-   /bin/zsh "Setup and Start.command"
-   ```
+## Which version should I use?
 
-   You can also double-click that launcher when macOS allows it. If Homebrew is missing, the launcher opens its official installation instructions. Install Homebrew, then return to Terminal and press Return.
+| Version | What you hear | When to use it |
+| --- | --- | --- |
+| **Short** | Likely speech with background noise reduced and long gaps removed | First pass through the day |
+| **Long** | Everything kept in Short, plus any extra speech found in a louder detection pass | Quiet or distant voices |
+| **Original** | The untouched recording with all gaps, sounds and voices | Check a transition or listen for sounds the detector may skip |
 
-3. The launcher installs missing Python, FFmpeg, and whisper.cpp tools, verifies the bundled Silero speech model, installs the app into `~/Downloads`, and opens [the local player](http://127.0.0.1:8765/).
+Short and Long can be identical. Both can miss soft words, crying or other important sounds, and both can keep noise. Keep the originals and a separate backup.
 
-Leave the Terminal window open while using the player. Ctrl+C stops a server started by the launcher. Internet access is needed to install dependencies; ordinary processing and playback work offline afterward.
+## Learn more
 
-To verify dependencies without installing or opening a browser:
+- [Player guide with screenshots](docs/player.md) covers playback speed, skipping, search, time jumps and cut markers.
+- [Library and recorder guide](docs/library.md) covers backups, fixing the displayed clock, duplicate imports and command-line options.
+- [Contributing](CONTRIBUTING.md) explains how to run the source and tests. [Report an issue](https://github.com/YBagam1/tiny-listener/issues) without uploading private recordings or logs.
 
-```sh
-python3 setup.py --check
-```
+**Privacy and cost.** Audio stays on your computer. The app detects likely speech in any language without converting it to text. There is no account, API key or per-minute fee. Processing and playback work offline once the tools are installed.
 
-## Import recordings
-
-Click **Find & load new recordings**. It checks WAV files directly inside `~/Downloads` and recursively on recognized external USB volumes. Mounted recorder files stay on the recorder. A Downloads input is archived only after both generated versions finish successfully.
-
-The library uses three sibling folders:
-
-```text
-~/Downloads/
-  processed/  NAME-original.wav
-  final/      NAME-short.wav and NAME-long.wav
-  logs/       time maps, settings, processing logs, and the USB import index
-```
-
-Keep those three folders together when moving a library. They are excluded from this repository, along with recordings and personal clock calibration.
-
-For command-line processing:
-
-```sh
-python3 shorten_audio.py /path/to/recording.wav
-python3 shorten_audio.py /path/to/folder
-```
-
-The folder form handles WAVs directly inside that folder. `--output /path/to/library` selects the parent folder for the three output directories. Originals are moved to `processed` after both versions finish. For a recorder on another volume, use the web importer, which stages files locally and leaves mounted originals in place.
-
-## Recorder clock correction
-
-Filename timestamps use `RYYYYMMDD-HHMMSS`. The default display uses those raw values. If your recorder clock is wrong, copy `baby-player/clock-correction.example.json` to `~/Downloads/baby-player/clock-correction.json` after setup, then set `offset_seconds` for your recorder. The real calibration file is local and ignored by Git. See the [player notes](baby-player/README.md).
-
-## Develop and contribute
-
-Python code uses the standard library. JavaScript uses browser APIs without a build step or package dependencies. Node.js is only needed for the JavaScript tests.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout, local development, and test commands. Contributions through issues and pull requests are welcome. Use generated audio fixtures instead of private recordings.
-
-## License and dependencies
-
-The application is [MIT licensed](LICENSE). The bundled Silero model has its own included MIT notice. FFmpeg and whisper.cpp are installed separately through Homebrew and keep their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Releases and checksums](https://github.com/YBagam1/tiny-listener/releases)
