@@ -1,0 +1,37 @@
+name: Windows setup and playback
+on:
+  workflow_dispatch:
+  push:
+    paths: ['**.py', '**.cmd', 'baby-player/**.js']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Install and verify local audio tools
+        shell: cmd
+        run: call "Setup and Start.cmd" --install-only
+      - run: python setup.py --check
+      - run: python -m unittest -v test_setup
+      - run: python -m unittest discover -v -s baby-player
+      - name: Exercise the player controls
+        run: Get-ChildItem baby-player/test_*.js | ForEach-Object { node $_.FullName; if ($LASTEXITCODE) { exit 1 } }
+      - name: Process synthetic speech when a system voice is available
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $voice = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          if (!$voice.GetInstalledVoices().Count) { Write-Warning 'No system voice'; exit 0 }
+          $file = Join-Path $env:RUNNER_TEMP 'sample recording.wav'
+          $voice.SetOutputToWaveFile($file)
+          $voice.Speak('This is a sample recording. The little player keeps the original file.')
+          $voice.Dispose()
+          python shorten_audio.py $file --output "$env:RUNNER_TEMP\library"
