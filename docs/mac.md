@@ -12,9 +12,21 @@
 
 1. [Download tiny-listener-macos.zip](https://github.com/YBagam1/tiny-listener/releases/latest/download/tiny-listener-macos.zip). If Safari already extracted it, look for **tiny-listener** in Downloads. Otherwise double-click the ZIP in Finder.
 2. Open the extracted **tiny-listener** folder. Keep its contents together.
-3. Double-click **Setup and Start.command**. A Terminal window opens. The first run can take several minutes.
+3. Double-click **Setup and Start.command**. If Terminal opens, keep it open and [continue to step 2](#2-let-setup-check-the-tools). The first run can take several minutes.
 
-**If macOS cannot verify the launcher**, check that the ZIP came from [this project’s releases](https://github.com/YBagam1/tiny-listener/releases). You can compare the ZIP with the published checksum below. If you trust the source, follow [Apple’s instructions for opening a trusted app](https://support.apple.com/en-us/102445). Leave system-wide protection enabled. Stop if macOS reports malware or damage.
+### If you see “unidentified developer” or “Apple could not verify”
+
+The launcher is unsigned. macOS may block it before Terminal opens. Only continue if you trust the download and got it from [Tiny Listener’s GitHub releases](https://github.com/YBagam1/tiny-listener/releases). You can [check the ZIP’s checksum](#optional-checks) first. **Stop if macOS reports malware or a damaged file.**
+
+1. Click **OK** or **Done** to close the warning.
+2. Open **Apple menu → System Settings → Privacy & Security**.
+3. Scroll down to **Security**. Find the message naming **Setup and Start.command**.
+4. Click **Open Anyway** for that file. On some versions of macOS, click **Open** first.
+5. Confirm the prompt. If asked, enter your Mac login password. Leave Terminal open and [continue to step 2](#2-let-setup-check-the-tools).
+
+**Can’t find the button?** It appears for about an hour after a blocked launch. Double-click the launcher again, dismiss the warning and return to **Privacy & Security**. Keep system-wide protection enabled. [Apple’s guide to this warning](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac)
+
+### Optional Terminal launch
 
 To start from Terminal, open **Applications → Utilities → Terminal**. With the extracted folder in its default location, run these lines together.
 

@@ -3,8 +3,24 @@ TINY LISTENER
 Extract the whole ZIP first. Keep the files together.
 
 Mac
-  Open "Setup and Start.command". If Homebrew is missing, follow the
-  instructions it opens, then press Return in the waiting Terminal.
+  Double-click "Setup and Start.command". Keep Terminal open.
+
+  The launcher is unsigned. If macOS says "unidentified developer" or
+  cannot verify the launcher, only continue if you trust the ZIP and
+  downloaded it from https://github.com/YBagam1/tiny-listener/releases
+  Stop if macOS reports malware or a damaged file.
+
+  1. Click OK or Done to close the warning.
+  2. Open Apple menu > System Settings > Privacy & Security.
+  3. Scroll to Security. Find the message for "Setup and Start.command".
+  4. Click Open Anyway. Some macOS versions show Open first.
+  5. Confirm and enter your Mac login password if asked.
+
+  If the button is missing, double-click the launcher again, close the
+  warning and return to Privacy & Security. The button lasts about an hour.
+
+  If Homebrew is missing, follow the instructions it opens, then press
+  Return in the waiting Terminal.
   https://github.com/YBagam1/tiny-listener/blob/main/docs/mac.md
 
 Windows 11 x64
